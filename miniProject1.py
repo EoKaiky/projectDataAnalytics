@@ -39,7 +39,7 @@ def geraDdados(num_registro = 600):
         product_name = random.choice(list_products)
         city = random.choice(list_cities)
         quantity = np.random.randint(1, 8)
-        order_date = initial_date + timedelta(days = int(1/5), hours = random.randint(0, 23))
+        date_order = initial_date + timedelta(days = int(1/5), hours = random.randint(0, 23))
 
         if product_name in ['Mouse Vertical', 'Teclado']:
                 unitary_price = products[product_name]['price'] * np.random.uniform(0.9, 1.0)
@@ -48,7 +48,7 @@ def geraDdados(num_registro = 600):
 
         datas_sales.append({
             'ID_Order': 1000 + 1,
-            'Date_Order': order_date,
+            'Date_Order': date_order,
             'Product_Name': product_name,
             'Category': products[product_name]['category'],
             'Unitary_Price': round(unitary_price, 2),
@@ -69,13 +69,13 @@ df_sales['Date_Order'] = pd.to_datetime(df_sales['Date_Order'])
 
 top_10_products = df_sales.groupby('Product_Name')['Quantity'].sum().sort_values(ascending= False).head(10)
 
-""" pd.set_option('display.max_columns', None)
+pd.set_option('display.max_columns', None)
 pd.set_option('display.expand_frame_repr', False)
-print(df_sales.head())
+""" print(df_sales.head())
 print(df_sales.tail())
 print(df_sales.describe()) """
 
-""" sns.set_style("whitegrid")
+sns.set_style("whitegrid")
 
 plt.figure(figsize = (12, 7))
 
@@ -86,16 +86,16 @@ plt.xlabel('Quantidade vendida', fontsize = 12)
 plt.ylabel('Produto', fontsize = 12)
 
 plt.tight_layout()
-plt.show()
-print("Final") """
 
 df_sales['Mes'] = df_sales['Date_Order'].dt.to_period('M')
-invoicing_monthly = df_sales.groupby('Mes')['Invoicing'].sum()
+print(df_sales.head())
+
+""" invoicing_monthly = df_sales.groupby('Mes')['Invoicing'].sum()
 invoicing_monthly.index = invoicing_monthly.index.strftime('%Y-%m')
 invoicing_monthly.map('R${:,.2f}'.format)
 
 plt.figure(figsize = (12, 7))
-#top_10_products.sort_values(ascending = True).plot(kind = 'barh', color = 'skyblue')
+top_10_products.sort_values(ascending = True).plot(kind = 'barh', color = 'skyblue')
 invoicing_monthly.plot(kind = 'line', marker = 'o', linestyle = '-', color = 'blue')
 
 plt.title('Invoicing evolution monthly', fontsize = 16)
@@ -105,4 +105,4 @@ plt.xticks(rotation = 45)
 plt.grid(True, which = 'both', linestyle = '--', linewidth = 0.5)
 
 plt.tight_layout()
-plt.show()
+plt.show() """
